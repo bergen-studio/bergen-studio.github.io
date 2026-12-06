@@ -1,8 +1,13 @@
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
 const priceRows = [...document.querySelectorAll('.prices li')];
+const centralBooking = document.querySelector('[data-price-branch="central"]');
+const northBooking = document.querySelector('[data-price-branch="north"]');
 function filter(category) {
   for (const button of filterButtons) button.setAttribute('aria-pressed', String(button.dataset.filter === category));
   for (const row of priceRows) row.hidden = category !== 'all' && row.dataset.category !== category;
+  centralBooking.hidden = category === 'brows';
+  northBooking.hidden = category !== 'all' && category !== 'brows';
+  northBooking.className = category === 'brows' ? 'button' : 'under';
 }
 for (const button of filterButtons) button.addEventListener('click', () => filter(button.dataset.filter));
 for (const link of document.querySelectorAll('.direction')) link.addEventListener('click', () => filter(link.dataset.category));
